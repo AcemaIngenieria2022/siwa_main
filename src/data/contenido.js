@@ -166,6 +166,7 @@ export const centros = {
     ],
   },
   galeria: {
+    degradado: '/imagenes/figma/degradado-galeria.webp',
     anterior: 'Foto anterior',
     siguiente: 'Foto siguiente',
     fotos: [

@@ -53,6 +53,15 @@
   object-fit: cover;
 }
 
+.degradado {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(511px * var(--e));
+  pointer-events: none;
+}
+
 .boton {
   position: absolute;
   top: calc(184px * var(--e));

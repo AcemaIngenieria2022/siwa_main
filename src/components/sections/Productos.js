@@ -52,7 +52,7 @@ export default function Productos() {
             >
               <Contenedor {...(p.href ? { href: p.href, tabIndex: activo ? 0 : -1 } : {})} className={styles.enlace}>
                 <div className={styles.tarjeta}>
-                  <Image src={p.imagen} alt={p.nombre} width={720} height={660} className={styles.imagen} loading="eager" />
+                  <Image src={p.imagen} alt={p.nombre} width={1086} height={980} className={styles.imagen} loading="eager" />
                 </div>
                 <h3 className={styles.nombre}>{p.nombre}</h3>
                 <p className={styles.texto}>{p.texto}</p>

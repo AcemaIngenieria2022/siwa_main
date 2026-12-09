@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { centros } from '@/data/contenido';
 import styles from './Galeria.module.css';
 
-const { fotos, anterior, siguiente } = centros.galeria;
+const { fotos, anterior, siguiente, degradado } = centros.galeria;
 // Se repiten las fotos para que el carrusel siempre tenga fotos a ambos lados.
 const items = [...fotos, ...fotos];
 const m = items.length;
@@ -45,6 +45,9 @@ export default function Galeria() {
             );
           })}
         </ul>
+
+        {/* Degradado naranja del Figma sobre el lado derecho de la galería */}
+        <Image src={degradado} alt="" width={1728} height={511} className={styles.degradado} aria-hidden="true" />
 
         <button type="button" className={styles.boton} data-lado="izq" onClick={() => mover(-1)} aria-label={anterior}>
           <svg viewBox="0 0 74 74" aria-hidden="true">
