@@ -1,0 +1,152 @@
+.productos {
+  --ancho: calc(542px * var(--e));
+  --separacion: calc(197px * var(--e));
+  position: relative;
+  background: var(--sw-naranja);
+  height: calc(894px * var(--e));
+  overflow: hidden;
+}
+
+.flechas {
+  position: absolute;
+  top: calc(70px * var(--e));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(1018px * var(--e));
+  display: flex;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.flechas button {
+  border: 0;
+  background: transparent;
+  color: var(--sw-crema);
+  cursor: pointer;
+  padding: calc(4px * var(--e)) 0;
+  transition: transform 0.2s;
+}
+
+.flechas button:first-child:hover { transform: translateX(-6px); }
+.flechas button:last-child:hover { transform: translateX(6px); }
+
+.flecha {
+  display: block;
+  width: calc(250px * var(--e));
+  height: calc(40px * var(--e));
+}
+
+.pista {
+  list-style: none;
+  position: absolute;
+  top: calc(137px * var(--e));
+  left: 0;
+  right: 0;
+}
+
+.item {
+  position: absolute;
+  left: 50%;
+  width: var(--ancho);
+  transform: translateX(calc(-50% + var(--pos) * (var(--ancho) + var(--separacion))));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  text-align: center;
+}
+
+.item[data-salto='true'] {
+  transition: none;
+}
+
+.enlace {
+  display: block;
+}
+
+.tarjeta {
+  height: calc(490px * var(--e));
+  border-radius: calc(24px * var(--e));
+  background: var(--sw-oscuro);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 calc(4px * var(--e)) calc(8px * var(--e)) rgba(0, 0, 0, 0.2);
+}
+
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s;
+}
+
+.item[data-activo='true'] a:hover .imagen {
+  transform: scale(1.04);
+}
+
+.nombre {
+  margin-top: calc(26px * var(--e));
+  font-size: calc(48px * var(--e));
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--sw-crema);
+  transition: color 0.4s;
+}
+
+.texto {
+  margin-top: calc(14px * var(--e));
+  font-size: calc(24px * var(--e));
+  line-height: 1.25;
+  color: var(--sw-oscuro);
+  padding-inline: calc(20px * var(--e));
+}
+
+.item[data-activo='true'] .nombre {
+  color: var(--sw-oscuro);
+}
+
+.item[data-activo='true'] .texto {
+  color: rgba(23, 41, 48, 0.75);
+}
+
+@media (max-width: 900px) {
+  .productos {
+    --ancho: min(78vw, 340px);
+    --separacion: 18px;
+    height: auto;
+    padding: 28px 0 40px;
+  }
+
+  .flechas {
+    position: static;
+    transform: none;
+    width: auto;
+    padding: 0 24px;
+  }
+
+  .flecha {
+    width: 90px;
+    height: 24px;
+  }
+
+  .pista {
+    position: relative;
+    top: auto;
+    margin-top: 20px;
+    height: calc(min(78vw, 340px) * 0.9 + 150px);
+  }
+
+  .tarjeta {
+    height: calc(var(--ancho) * 0.9);
+    border-radius: 18px;
+  }
+
+  .nombre {
+    font-size: clamp(20px, 6vw, 28px);
+    white-space: normal;
+    margin-top: 16px;
+  }
+
+  .texto {
+    font-size: 16px;
+    margin-top: 8px;
+  }
+}

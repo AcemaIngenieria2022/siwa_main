@@ -1,0 +1,193 @@
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--sw-crema);
+  box-shadow: 0 calc(4px * var(--e)) calc(4px * var(--e)) rgba(0, 0, 0, 0.25);
+  height: var(--alto-menu);
+}
+
+.interior {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(55px * var(--e));
+}
+
+.logo img {
+  width: calc(204px * var(--e));
+  height: auto;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  margin-top: calc(8px * var(--e));
+}
+
+.menu li {
+  font-size: calc(24px * var(--e));
+  line-height: 1.2;
+}
+
+.menu li:nth-child(1) { width: calc(150px * var(--e)); }
+.menu li:nth-child(2) { width: calc(218px * var(--e)); }
+.menu li:nth-child(3) { width: calc(202px * var(--e)); }
+
+.menu a {
+  display: inline-block;
+  padding: calc(2px * var(--e)) 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  color: var(--sw-naranja);
+  border-color: var(--sw-naranja);
+}
+
+.busqueda {
+  margin-top: calc(10px * var(--e));
+  width: calc(836px * var(--e));
+  height: calc(53px * var(--e));
+  background: var(--sw-naranja);
+  border-radius: calc(8px * var(--e));
+  display: flex;
+  align-items: center;
+  padding: 0 calc(14px * var(--e)) 0 calc(36px * var(--e));
+}
+
+.busqueda input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--sw-crema);
+  font-size: calc(24px * var(--e));
+}
+
+.busqueda input::placeholder {
+  color: var(--sw-crema);
+  opacity: 1;
+}
+
+.busqueda button {
+  width: calc(49px * var(--e));
+  height: calc(31px * var(--e));
+  border: 0;
+  border-radius: calc(8px * var(--e));
+  background: var(--sw-oscuro);
+  color: var(--sw-crema);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.lupa {
+  width: calc(24px * var(--e));
+  height: calc(24px * var(--e));
+}
+
+.hamburguesa {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .interior {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 20px;
+  }
+
+  .logo img {
+    width: 110px;
+  }
+
+  .hamburguesa {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .lineas,
+  .lineas::before,
+  .lineas::after {
+    display: block;
+    width: 26px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--sw-oscuro);
+    position: relative;
+    transition: transform 0.25s, background 0.25s;
+  }
+
+  .lineas::before,
+  .lineas::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .lineas::before { top: -8px; }
+  .lineas::after { top: 8px; }
+
+  .lineas[data-abierto='true'] { background: transparent; }
+  .lineas[data-abierto='true']::before { transform: translateY(8px) rotate(45deg); }
+  .lineas[data-abierto='true']::after { transform: translateY(-8px) rotate(-45deg); }
+
+  .panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--sw-crema);
+    padding: 8px 20px 24px;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+    align-items: stretch;
+    display: none;
+  }
+
+  .panel[data-abierto='true'] {
+    display: flex;
+  }
+
+  .menu {
+    flex-direction: column;
+    margin: 0;
+  }
+
+  .menu li,
+  .menu li:nth-child(n) {
+    width: auto;
+    font-size: 20px;
+  }
+
+  .menu a {
+    display: block;
+    padding: 12px 0;
+  }
+
+  .busqueda {
+    width: 100%;
+    height: 48px;
+    margin-top: 12px;
+    padding: 0 8px 0 16px;
+  }
+
+  .busqueda input { font-size: 18px; }
+  .busqueda button { width: 44px; height: 32px; }
+  .lupa { width: 20px; height: 20px; }
+}

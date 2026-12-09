@@ -1,0 +1,109 @@
+.pie {
+  position: relative;
+  background: var(--sw-oscuro);
+  color: var(--sw-crema);
+  min-height: calc(1224px * var(--e));
+  overflow: hidden;
+}
+
+.onda {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--sw-naranja);
+}
+
+.interior {
+  position: relative;
+  width: 100%;
+  max-width: min(1495px, calc(1495 / 1728 * var(--ancho-ref)));
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  padding: calc(115px * var(--e)) 0 calc(130px * var(--e));
+}
+
+.datos {
+  width: calc(780px * var(--e));
+  padding-top: calc(80px * var(--e));
+  display: flex;
+  flex-direction: column;
+}
+
+.titulo {
+  font-size: calc(64px * var(--e));
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.descripcion {
+  margin-top: calc(40px * var(--e));
+  font-size: calc(26px * var(--e));
+  line-height: 1.17;
+}
+
+.contactos {
+  list-style: none;
+  margin-top: calc(34px * var(--e));
+  font-size: calc(28px * var(--e));
+}
+
+.contactos li + li {
+  margin-top: calc(44px * var(--e));
+}
+
+.contactos li[data-destacado='true'] {
+  font-weight: 700;
+}
+
+.cobertura {
+  margin-top: calc(48px * var(--e));
+  font-size: calc(28px * var(--e));
+  line-height: 1.78;
+}
+
+.cobertura + .cobertura {
+  margin-top: calc(56px * var(--e));
+}
+
+.derechos {
+  margin-top: auto;
+  padding-top: calc(60px * var(--e));
+  font-size: calc(18px * var(--e));
+  font-weight: 300;
+}
+
+.lateral {
+  width: calc(643px * var(--e));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.logo {
+  width: calc(267px * var(--e));
+  height: auto;
+  margin-right: calc(12px * var(--e));
+  margin-bottom: calc(96px * var(--e));
+}
+
+.lateral > form {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .pie { min-height: 0; }
+  .onda { height: 40%; top: auto; bottom: 0; }
+  .interior { flex-direction: column; padding: 48px 20px 64px; gap: 40px; }
+  .datos, .lateral { width: auto; padding: 0; }
+  .lateral { align-items: stretch; }
+  .logo { display: none; }
+  .titulo { font-size: clamp(28px, 8vw, 44px); }
+  .descripcion { font-size: 16px; margin-top: 16px; }
+  .contactos { font-size: 17px; margin-top: 20px; }
+  .contactos li + li { margin-top: 12px; }
+  .cobertura { font-size: 16px; line-height: 1.5; margin-top: 20px; }
+  .cobertura + .cobertura { margin-top: 16px; }
+  .derechos { font-size: 13px; padding-top: 32px; }
+}

@@ -1,0 +1,117 @@
+.formulario {
+  background: var(--sw-tarjeta);
+  border-radius: calc(40px * var(--e));
+  padding: calc(56px * var(--e)) calc(68px * var(--e)) calc(40px * var(--e)) calc(39px * var(--e));
+  color: var(--sw-crema);
+}
+
+.titulo {
+  text-align: center;
+  font-size: calc(32px * var(--e));
+  font-weight: 700;
+  padding-left: calc(29px * var(--e));
+  margin-bottom: calc(8px * var(--e));
+}
+
+.campo + .campo {
+  margin-top: calc(18px * var(--e));
+}
+
+.campo label {
+  display: block;
+  font-size: calc(26px * var(--e));
+  font-weight: 500;
+  margin-bottom: calc(6px * var(--e));
+}
+
+.campo input,
+.campo textarea {
+  display: block;
+  width: 100%;
+  background: var(--sw-campo);
+  border: 1px solid transparent;
+  border-radius: calc(8px * var(--e));
+  color: var(--sw-crema);
+  font-size: calc(22px * var(--e));
+  font-weight: 300;
+  padding: 0 calc(23px * var(--e));
+  outline: 0;
+  transition: border-color 0.2s;
+}
+
+.campo input {
+  height: calc(73px * var(--e));
+}
+
+.campo textarea {
+  height: calc(134px * var(--e));
+  padding-top: calc(26px * var(--e));
+  resize: vertical;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: #a7aaa9;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  border-color: var(--sw-naranja);
+}
+
+.campo [aria-invalid='true'] {
+  border-color: var(--sw-naranja);
+}
+
+.error {
+  display: block;
+  margin-top: 6px;
+  font-size: max(13px, calc(18px * var(--e)));
+  color: #ff9a85;
+}
+
+.boton {
+  display: block;
+  width: calc(440px * var(--e));
+  height: calc(60px * var(--e));
+  margin: calc(24px * var(--e)) 0 0 calc(63px * var(--e));
+  border: 0;
+  border-radius: calc(6px * var(--e));
+  background: var(--sw-crema);
+  color: var(--sw-oscuro);
+  font-size: calc(26px * var(--e));
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.boton:hover:not(:disabled),
+.boton:focus-visible {
+  background: var(--sw-naranja);
+  color: var(--sw-crema);
+}
+
+.boton:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.estado:empty {
+  display: none;
+}
+
+.estado {
+  margin-top: calc(14px * var(--e));
+  text-align: center;
+  font-size: max(13px, calc(18px * var(--e)));
+}
+
+@media (max-width: 900px) {
+  .formulario { border-radius: 20px; padding: 28px 20px; }
+  .titulo { font-size: 20px; padding: 0; }
+  .campo + .campo { margin-top: 16px; }
+  .campo label { font-size: 16px; margin-bottom: 6px; }
+  .campo input { height: 48px; font-size: 16px; padding: 0 14px; }
+  .campo textarea { height: 110px; font-size: 16px; padding: 12px 14px; }
+  .boton { width: 100%; height: 50px; margin: 20px 0 0; font-size: 16px; }
+}

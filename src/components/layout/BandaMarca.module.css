@@ -1,0 +1,19 @@
+.banda {
+  position: relative;
+  background: var(--sw-oscuro);
+  height: calc(165px * var(--e));
+  overflow: hidden;
+}
+
+.marca {
+  position: absolute;
+  bottom: 0;
+  right: calc(208px * var(--e));
+  width: calc(230px * var(--e));
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .banda { height: 90px; }
+  .marca { width: 126px; right: 24px; }
+}
