@@ -39,10 +39,11 @@ html {
   scroll-padding-top: var(--alto-menu);
 }
 
+/* clip (no hidden): hidden convierte al body en contenedor de scroll y el menú fijo deja de pegarse */
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
