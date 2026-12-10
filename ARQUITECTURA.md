@@ -120,3 +120,16 @@ public/
 3. Crear la estructura de la sección 3, `globals.css` con los colores del Figma y la escala `--e`.
 4. Construir sección por sección desde el Figma y mostrar cada avance en localhost.
 5. Agregar el formulario (sección 5), luego el contenido real y, con aprobación, el merge a `main` y el despliegue.
+
+## 7. Lecciones del sitio SIWA (dic-2026)
+
+- **Rama de trabajo con nombre claro**: crear `desarrollo` desde el inicio y abrir el PR de `desarrollo` a `main`. No dejar ramas tipo `claude/project-thread-xxx`.
+- **Repositorio en el PC**: clonarlo en `C:\Users\User\Documents\<repo>` (junto a los demás) con `git clone`, luego `git checkout desarrollo`, `npm install`, `npm run dev`.
+- **Límite de Figma**: con plan Starter (asiento View) el conector de Figma solo da 20 llamadas al mes. Si se agota:
+  1. Exportar desde Figma cada frame como PNG a 2x y subirlo al hilo (sirve para medidas, colores y textos).
+  2. Exportar aparte, también a 2x, las imágenes sueltas (fotos, productos, degradados, logos).
+  El navegador integrado no sirve si Figma pide iniciar sesión.
+- **Menú fijo en celular**: en `globals.css` usar `overflow-x: clip` (no `hidden`) en `html, body`; con `hidden` el menú `sticky` deja de pegarse.
+- **Imágenes visibles al cargar** (banner, primer carrusel): `loading="eager"` en `next/image` para evitar el aviso de LCP.
+- **Carruseles**: posición cíclica de cada elemento respecto al activo y sin transición para el que da la vuelta; con pocas fotos, repetir la lista.
+- **Diseño solo de escritorio**: si el Figma no trae versión de celular, armarla con los mismos componentes (columnas apiladas, `clamp()` en títulos, hamburguesa ≤ 900 px) y avisar que es propuesta.
