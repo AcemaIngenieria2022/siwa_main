@@ -1,0 +1,147 @@
+.intro {
+  padding: calc(90px * var(--e)) 0 calc(110px * var(--e));
+}
+
+.titulo {
+  text-align: center;
+  color: var(--sw-naranja);
+  font-size: calc(96px * var(--e));
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.interior {
+  width: 100%;
+  max-width: min(1480px, calc(1480 / 1728 * var(--ancho-ref)));
+  margin-inline: auto;
+}
+
+.texto {
+  margin-top: calc(95px * var(--e));
+  font-size: calc(32px * var(--e));
+  line-height: 1.19;
+  max-width: calc(1440px * var(--e));
+}
+
+.columnas {
+  margin-top: calc(68px * var(--e));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.beneficios {
+  width: calc(790px * var(--e));
+  padding-top: calc(4px * var(--e));
+}
+
+.beneficios h2 {
+  font-size: calc(36px * var(--e));
+  font-weight: 700;
+  line-height: 1.17;
+}
+
+.beneficios ul {
+  margin-top: calc(30px * var(--e));
+  padding-left: calc(34px * var(--e));
+}
+
+.beneficios li {
+  font-size: calc(28px * var(--e));
+  line-height: 1.07;
+  padding-left: calc(4px * var(--e));
+}
+
+.beneficios li + li {
+  margin-top: calc(32px * var(--e));
+}
+
+.beneficios li::marker {
+  font-size: 0.8em;
+}
+
+.beneficios strong {
+  font-weight: 600;
+}
+
+.tarjeta {
+  position: relative;
+  width: calc(659px * var(--e));
+  min-height: calc(755px * var(--e));
+  background: var(--sw-oscuro);
+  color: var(--sw-crema);
+  border-radius: calc(60px * var(--e));
+  overflow: hidden;
+  padding: calc(66px * var(--e)) calc(50px * var(--e)) calc(215px * var(--e)) calc(70px * var(--e));
+}
+
+.tarjeta h2 {
+  font-size: calc(36px * var(--e));
+  font-weight: 700;
+}
+
+.tarjeta ul {
+  margin-top: calc(34px * var(--e));
+  padding-left: 0;
+  list-style: none;
+}
+
+.tarjeta li {
+  position: relative;
+  font-size: calc(26px * var(--e));
+  line-height: 1.12;
+}
+
+.tarjeta li::before {
+  content: '';
+  position: absolute;
+  left: calc(-22px * var(--e));
+  top: 0.55em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tarjeta li + li {
+  margin-top: calc(26px * var(--e));
+}
+
+.onda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: calc(190px * var(--e));
+  fill: var(--sw-naranja);
+}
+
+.logo {
+  position: absolute;
+  left: calc(70px * var(--e));
+  bottom: calc(52px * var(--e));
+  width: calc(106px * var(--e));
+  aspect-ratio: 900 / 327;
+  background: url('/imagenes/siwa-logo-mono.webp') center / contain no-repeat;
+}
+
+@media (max-width: 900px) {
+  .intro { padding: 40px 20px 56px; }
+  .titulo { font-size: clamp(32px, 9vw, 56px); }
+  .texto { font-size: 17px; margin-top: 28px; }
+  .columnas { flex-direction: column; gap: 36px; margin-top: 36px; }
+  .beneficios, .tarjeta { width: 100%; }
+  .beneficios h2 { font-size: 22px; }
+  .beneficios ul { padding-left: 20px; margin-top: 18px; }
+  .beneficios li { font-size: 16px; line-height: 1.3; }
+  .beneficios li + li { margin-top: 14px; }
+  .tarjeta { min-height: 0; border-radius: 28px; padding: 32px 24px 150px 40px; }
+  .tarjeta h2 { font-size: 22px; }
+  .tarjeta ul { margin-top: 18px; }
+  .tarjeta li { font-size: 16px; }
+  .tarjeta li + li { margin-top: 12px; }
+  .tarjeta li::before { left: -16px; }
+  .onda { height: 120px; }
+  .logo { width: 90px; left: 24px; bottom: 28px; }
+}

@@ -1,0 +1,65 @@
+.informacion {
+  padding-top: calc(118px * var(--e));
+}
+
+.antetitulo {
+  font-size: calc(24px * var(--e));
+  font-style: italic;
+  font-weight: 300;
+  padding-left: calc(6px * var(--e));
+}
+
+.titulo {
+  margin-top: calc(10px * var(--e));
+  padding-left: calc(6px * var(--e));
+  font-size: calc(72px * var(--e));
+  line-height: 0.85;
+  font-weight: 700;
+  color: #000;
+}
+
+.titulo span { display: block; }
+
+.tarjetas {
+  margin-top: calc(40px * var(--e));
+  padding: 0 calc(14px * var(--e)) 0 calc(26px * var(--e));
+  display: grid;
+  grid-template-columns: repeat(2, calc(543px * var(--e)));
+  column-gap: calc(228px * var(--e));
+}
+
+.tarjeta {
+  min-height: calc(490px * var(--e));
+  background: var(--sw-oscuro);
+  border-radius: calc(24px * var(--e));
+  color: var(--sw-crema);
+  padding: calc(76px * var(--e)) calc(46px * var(--e)) calc(60px * var(--e));
+  font-style: italic;
+  font-weight: 300;
+}
+
+.tarjeta h3 {
+  font-size: calc(36px * var(--e));
+  font-weight: 300;
+}
+
+.tarjeta p {
+  margin-top: calc(34px * var(--e));
+  font-size: calc(24px * var(--e));
+  line-height: 1.17;
+}
+
+@media (max-width: 900px) {
+  .informacion { padding-top: 56px; }
+  .antetitulo { font-size: 16px; }
+  .titulo { font-size: clamp(30px, 8vw, 52px); line-height: 0.95; }
+  .tarjetas {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0;
+    margin-top: 28px;
+  }
+  .tarjeta { min-height: 0; padding: 32px 24px; border-radius: 18px; }
+  .tarjeta h3 { font-size: 24px; }
+  .tarjeta p { font-size: 16px; margin-top: 16px; }
+}

@@ -1,0 +1,94 @@
+.galeria {
+  --ancho: calc(453px * var(--e));
+  --paso: calc(473px * var(--e));
+  position: relative;
+  padding-top: calc(85px * var(--e));
+}
+
+.onda {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(90px * var(--e));
+  fill: var(--sw-naranja);
+}
+
+.zona {
+  position: relative;
+  background: var(--sw-naranja);
+  height: calc(440px * var(--e));
+  overflow: hidden;
+  /* Sobredibuja 1 px para unirse con la onda */
+  margin-top: -1px;
+}
+
+.pista {
+  list-style: none;
+}
+
+.foto {
+  position: absolute;
+  top: calc(70px * var(--e));
+  left: calc(167px * var(--e));
+  width: var(--ancho);
+  height: calc(301px * var(--e));
+  border-radius: calc(30px * var(--e));
+  overflow: hidden;
+  transform: translateX(calc(var(--pos) * var(--paso)));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s;
+}
+
+.foto[data-oculta='true'] {
+  opacity: 0;
+}
+
+.foto[data-salto='true'] {
+  transition: none;
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.degradado {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(511px * var(--e));
+  pointer-events: none;
+}
+
+.boton {
+  position: absolute;
+  top: calc(184px * var(--e));
+  width: calc(74px * var(--e));
+  height: calc(74px * var(--e));
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1;
+  transition: transform 0.2s;
+}
+
+.boton[data-lado='izq'] { left: calc(42px * var(--e)); }
+.boton[data-lado='der'] { right: calc(43px * var(--e)); }
+.boton:hover { transform: scale(1.08); }
+
+.boton svg { width: 100%; height: 100%; display: block; }
+.boton circle { fill: var(--sw-oscuro); }
+.boton path { fill: var(--sw-naranja); }
+
+@media (max-width: 900px) {
+  .galeria { --ancho: 78vw; --paso: calc(78vw + 14px); padding-top: 40px; }
+  .onda { height: 42px; }
+  .zona { height: calc(78vw * 0.665 + 64px); }
+  .foto { top: 32px; left: 11vw; height: calc(78vw * 0.665); border-radius: 18px; }
+  .boton { width: 44px; height: 44px; top: calc(32px + 78vw * 0.33 - 22px); }
+  .boton[data-lado='izq'] { left: 8px; }
+  .boton[data-lado='der'] { right: 8px; }
+}
